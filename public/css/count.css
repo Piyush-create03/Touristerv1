@@ -1,0 +1,60 @@
+#whoSection {
+    position: relative;
+}
+
+.guest-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 280px;
+    background: white;
+    padding: 20px;
+    margin-top: 10px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+}
+
+.guest-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.guest-info h5 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.guest-info p {
+    font-size: 13px;
+    color: gray;
+    margin: 5px 0 0;
+}
+
+.guest-counter {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.guest-counter button {
+    width: 32px;
+    height: 32px;
+    border: 1px solid #ccc;
+    border-radius: 50%;
+    background: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+.guest-counter button:hover {
+    border-color: black;
+}
+
+#guestCount {
+    font-size: 16px;
+    min-width: 15px;
+    text-align: center;
+}

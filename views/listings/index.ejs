@@ -1,0 +1,281 @@
+
+<%layout("/layouts/boilerplate")%>
+
+<link rel="stylesheet" href="/css/modal.css">
+<link rel="stylesheet" href="/css/where.css">
+<link rel="stylesheet" href="/css/count.css">
+
+
+<%if(success && success.length){%>
+    <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role = "alert"> 
+        <%=success%>
+        <button type="button" class="btn-close" data-bs-dismiss = "alert" aria-label="Close"> </button>
+    </div>
+<%}%>
+
+
+
+<!-- Price announcement modal -->
+<div class="modal fade" id="priceModal" tabindex="-1"
+     aria-labelledby="priceModalLabel" aria-hidden="true">
+
+    <div class="modal-dialog modal-dialog-centered">
+
+        <div class="modal-content price-modal">
+
+            <!-- Close button -->
+            <button type="button"
+                    class="btn-close price-close"
+                    data-bs-dismiss="modal"
+                    aria-label="Close">
+            </button>
+
+            <div class="modal-body text-center">
+
+                <!-- Price tag icon -->
+                <div class="price-icon">
+                    🏷️
+                </div>
+
+                <!-- Heading -->
+                <h2 id="priceModalLabel">
+                    Now you'll see one price for your trip, all fees included.
+                </h2>
+
+                <!-- Got it button -->
+                <button type="button"
+                        class="btn got-it-btn"
+                        data-bs-dismiss="modal">
+                    Got it
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<form action="/listings/search" method="get"> 
+
+
+<div class="search-container">
+
+    <div class="search-section" id="whereSection">
+        <label for="destination">Where</label>
+
+        <input
+            type="text"
+            id="destination"
+            placeholder="Search destinations"
+            autocomplete="off"
+            name="destination"
+        >
+
+        <!-- Location dropdown -->
+        <div id="locationDropdown" class="location-dropdown"></div>
+    </div>
+
+    <div class="search-section" id="whenSection">
+        <label for="datePicker">When</label>
+        <input
+            type="text"
+            id="datePicker"
+            placeholder="Add dates"
+            readonly
+        >
+    </div>
+
+    <div class="search-section" id="whoSection">
+
+        <label for="guests">Who</label>
+
+        <input
+            type="text"
+            id="guests"
+            placeholder="Add guests"
+            readonly
+        >
+
+        <div class="guest-dropdown" id="guestDropdown">
+
+            <div class="guest-row">
+
+                <div class="guest-info">
+                    <h5>Guests</h5>
+                    <p>How many guests?</p>
+                </div>
+
+                <div class="guest-counter">
+                    <button type="button" id="decreaseGuest">−</button>
+
+                    <span id="guestCount">0</span>
+
+                    <button type="button" id="increaseGuest">+</button>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <button class="search-btn" type="submit">
+        <i class="fa-solid fa-magnifying-glass"></i>
+    </button>
+
+</div>
+
+
+</form>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="toggle-container d-flex justify-content-end">
+    <label for="toggle">Display total price including taxes</label>
+    <label class="toggle-switch">
+        <input type="checkbox" id="toggle">
+        <span class="slider"></span>
+    </label>
+</div>
+
+
+
+
+
+
+
+
+<div class="category-container">
+
+    <div class="category-home active">
+        <span class="category-icon">🌍</span>
+        <span class="category-name">All</span>
+    </div>
+
+    <div class="category-home">
+        <span class="category-icon">🏠</span>
+        <span class="category-name">Homes</span>
+    </div>
+
+    <div class="category-home">
+        <span class="category-icon">🎈</span>
+        <span class="category-name">Experiences</span>
+    </div>
+
+    <div class="category-home">
+        <span class="category-icon">🔔</span>
+        <span class="category-name">Services</span>
+    </div>
+
+</div>
+
+
+
+
+
+
+
+
+<div class="listings-container">
+
+    <% for(listing of listings){ %>
+
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+
+            <div class="listing-card">
+
+                <img src="<%= listing.image.url %>"
+                     class="listing-image"
+                     alt="Listing Image">
+
+                <div class="listing-details">
+
+                    <h3 class="listing-title">
+                        <%= listing.title %>
+                    </h3>
+
+                    <p class="listing-price" price = "<%=listing.price%>">
+                        ₹<%= listing.price.toLocaleString("en-IN")%>/night
+                    </p>
+
+                   
+
+
+                    
+
+                </div>
+
+                <div class="listing-footer">
+
+                    <span>
+                        <%= listing.location %>, <%= listing.country %>
+                    </span>
+
+                </div>
+
+            </div>
+
+        </a>
+
+    <% } %>
+
+</div>
+
+
+
+
+
+
+    <script src="/js/calendar.js"></script>
+    <script src="/js/category.js"></script>
+    <script src="/js/toggle.js"></script>
+    <script src="/js/modal.js"></script>
+    <script src="/js/where.js"></script>
+    <script src="/js/count.js"></script>

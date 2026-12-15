@@ -1,0 +1,140 @@
+<%layout("/layouts/boilerplate")%>
+<link rel="stylesheet" href="/css/book.css">
+
+
+<%if(error && error.length){%>
+    <div class="alert alert-danger alert-dismissible fade show col-6 offset-3" role = "alert"> 
+        <%=error%>
+        <button type="button" class="btn-close" data-bs-dismiss = "alert" aria-label="Close"> </button>
+    </div>
+<%}%>
+
+<%if(success && success.length){%>
+    <div class="alert alert-success alert-dismissible fade show col-6 offset-3" role = "alert"> 
+        <%=success%>
+        <button type="button" class="btn-close" data-bs-dismiss = "alert" aria-label="Close"> </button>
+    </div>
+<%}%>
+
+
+
+
+
+
+<div class="container mt-4 mb-4">
+    <div class="card shadow-sm p-4 mx-auto" style="width: 600px;">
+
+        <h4 class="mb-4">Book your stay</h4>
+
+        <form action="/listings/<%= listing._id %>/book" method="POST">
+
+            <div class="mb-3">
+                <label for="name" class="form-label">Full Name</label>
+                <input type="text"
+                       class="form-control"
+                       id="name"
+                       name="name"
+                       placeholder="Enter your name"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="phone" class="form-label">Phone Number</label>
+                <input type="tel"
+                       class="form-control"
+                       id="phone"
+                       name="phone"
+                       placeholder="Enter your phone number"
+                       pattern="[0-9]{10}"
+                       maxlength="10"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">Email Address</label>
+                <input type="email"
+                       class="form-control"
+                       id="email"
+                       name="email"
+                       placeholder="Enter your email"
+                       required>
+            </div>
+
+            <hr>
+
+            <h6 class="mb-3">Booking Details</h6>
+
+            <div class="mb-3">
+                <label for="checkIn" class="form-label">Check-in Date</label>
+                <input type="date"
+                       class="form-control"
+                       id="checkIn"
+                       name="checkIn"
+                       min="<%= new Date().toLocaleDateString('en-CA') %>"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="checkOut" class="form-label">Check-out Date</label>
+                <input type="date"
+                       class="form-control"
+                       id="checkOut"
+                       name="checkOut"
+                       min="<%= new Date().toLocaleDateString('en-CA') %>"
+                       required>
+            </div>
+
+            <div class="mb-3">
+                <label for="guests" class="form-label">Number of Guests</label>
+                <input type="number"
+                       class="form-control"
+                       id="guests"
+                       name="guests"
+                       min="1"
+                       value="1"
+                       required>
+            </div>
+
+            <div> 
+                <p class="mb-1">Price per night After Tax:</p>
+                <div class="mb-3" id = "priceAfterTax">
+                    <h5>₹<%=listing.price.toLocaleString("en-IN") %></h5>
+                </div>
+            </div>
+
+
+            <button type="submit" class="btn btn-dark w-100">
+                Confirm Booking
+            </button>
+            <input type="hidden" name="totalPrice" value="" id="hiddenPrice">
+
+
+
+        </form>
+    </div>
+</div>
+
+
+<script>
+    let price = <%- JSON.stringify(listing.price) %>;
+    let tax = 0.18;
+
+    let guestInput = document.querySelector("#guests");
+    let priceDisplay = document.querySelector("#priceAfterTax");
+    let hiddenPrice = document.querySelector("#hiddenPrice");
+
+    function calculatePrice() {
+        let guests = Number(guestInput.value);
+
+        let basePrice = price + (Math.max(0, guests - 1)) * price;
+
+        let finalPrice = basePrice + (basePrice * tax);
+        hiddenPrice.value = finalPrice;
+
+        priceDisplay.textContent = "₹" + finalPrice.toLocaleString("en-IN");
+    }
+
+    guestInput.addEventListener("input", calculatePrice);
+
+    calculatePrice();
+</script>

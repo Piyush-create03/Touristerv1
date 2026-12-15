@@ -1,0 +1,110 @@
+/* cards */
+
+/* Main container */
+.listings-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    padding: 25px;
+    border-top: 2px solid rgb(253,253,253);
+    background-color: white;
+
+}
+
+/* Individual card */
+.listing-card {
+    width: 100%;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    overflow: hidden;
+    background-color: white;
+    transition: 0.3s ease;
+}
+
+/* Hover effect */
+.listing-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+}
+
+/* Listing image */
+.listing-image {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+/* Details section */
+.listing-details {
+    padding: 15px;
+    color: black;
+}
+
+.listing-title {
+    font-size: 19px;
+    font-weight: 600;
+    margin: 0 0 10px 0;
+}
+
+.listing-price {
+    font-size: 16px;
+    margin: 0;
+}
+
+/* Bottom section */
+.listing-footer {
+    padding: 15px;
+    background-color: #f8f9fa;
+    border-top: 1px solid #ddd;
+    color: #666;
+    font-size: 14px;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    .listings-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+    .listings-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.listing-link:hover {
+    color: inherit;
+}
+
+.listing-card {
+    cursor: pointer;
+}
+
+.tax-info{
+    display : none;
+}
+
+
+.navbar-brand {
+    color: #fe424d !important;
+    font-size: 1.5rem;
+    margin-right: 25px;
+    transition: none;
+}
+
+.navbar-brand:hover {
+    color: #fe424d !important;
+}
+
+
+
+

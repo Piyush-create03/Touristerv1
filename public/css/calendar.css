@@ -1,0 +1,21 @@
+/* 
+calender css */
+
+.flatpickr-calendar {
+    border-radius: 15px;
+    font-family: Arial, sans-serif;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+.flatpickr-day.selected,
+.flatpickr-day.startRange,
+.flatpickr-day.endRange {
+    background: #e4145a;
+    border-color: #e4145a;
+}
+
+.flatpickr-day.inRange {
+    background: #ffe4ec;
+    border-color: #ffe4ec;
+    box-shadow: none;
+}

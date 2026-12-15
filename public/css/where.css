@@ -1,0 +1,28 @@
+#whereSection {
+    position: relative;
+}
+
+.location-dropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    max-height: 250px;
+    overflow-y: auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    margin-top: 10px;
+}
+
+.location-option {
+    padding: 12px 16px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.location-option:hover {
+    background-color: #f2f2f2;
+}

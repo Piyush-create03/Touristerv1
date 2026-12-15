@@ -1,0 +1,132 @@
+/* Main container */
+body {
+    font-family: "Arial", "Helvetica Neue", sans-serif;
+}
+
+.privacy {
+    max-width: 1100px;
+    margin: 50px auto;
+    padding: 0 40px;
+    color: #222222;
+}
+
+/* Heading section */
+.privacy-heading {
+    text-align: center;
+    margin-bottom: 45px;
+    padding-bottom: 25px;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+}
+
+.privacy-heading h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    text-transform: capitalize;
+}
+
+.privacy-heading p {
+    font-size: 1rem;
+    color: #717171;
+    margin: 0;
+}
+
+/* Privacy content */
+.privacy-details {
+    max-width: 850px;
+    margin: 0 auto;
+}
+
+.privacy-details p {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: #484848;
+    margin-bottom: 25px;
+    text-align: justify;
+}
+
+/* Last updated text */
+.privacy-details .last-updated {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #717171;
+    margin-bottom: 20px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    .privacy {
+        margin: 30px auto;
+        padding: 0 20px;
+    }
+
+    .privacy-heading h1 {
+        font-size: 2rem;
+    }
+
+    .privacy-details p {
+        font-size: 0.95rem;
+        line-height: 1.7;
+        text-align: left;
+    }
+}
+
+/* Button container */
+.booking-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    margin: 40px 0;
+}
+
+/* Common button styling */
+.booking-buttons button {
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 600;
+    font-family: "Airbnb Cereal", "Plus Jakarta Sans", sans-serif;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Go Back button */
+.back-btn {
+    background-color: white;
+    color: #222;
+    border: 1px solid #b0b0b0 !important;
+}
+
+.back-btn:hover {
+    background-color: #f7f7f7;
+    border-color: #222 !important;
+    transform: translateY(-2px);
+}
+
+/* Book Airbnb button */
+.book-btn {
+    background-color: #FF385C;
+    color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.book-btn:hover {
+    background-color: #E31C5F;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+    .booking-buttons {
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .booking-buttons form,
+    .booking-buttons button {
+        width: 100%;
+    }
+}

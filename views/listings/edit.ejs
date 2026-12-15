@@ -1,0 +1,127 @@
+<%layout("/layouts/boilerplate")%>
+
+
+<div class="edit-container">
+
+    <div class="edit-header">
+        <h2>Edit Your Listing</h2>
+        <p>Update your property details below.</p>
+    </div>
+
+    <form method="POST"
+          action="/listings/<%= listing._id %>/update?_method=PUT" novalidate class="needs-validation " data-bs-validate="" enctype="multipart/form-data">
+
+        <!-- Listing Name -->
+        <div class="form-group">
+            <label for="title" class="form-label">Listing Name</label>
+            <input
+                type="text"
+                name="title"
+                id="title"
+                value="<%= listing.title %>"
+                placeholder="Enter listing name"
+                required
+                class="form-control"
+            >
+            <div class="invalid-feedback">
+                 Please enter a listing name.
+            </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            <label for="description" class="form-label">Description</label>
+            <textarea
+                name="description"
+                id="description"
+                rows="4"
+                placeholder="Describe your property"
+                required
+                class="form-control"
+            ><%= listing.description %></textarea>
+            <div class="invalid-feedback">
+                 Please enter listing description.
+            </div>            
+        </div>
+
+        
+        <div> 
+            <img src="<%=originalUrl%>" height="150px" width="200px">
+        </div>
+
+        <!-- Image URL -->
+        <div class="form-group">
+            <label for="image" class="form-label">Image</label>
+            <input
+                type="file"
+                name="image[url]"
+                id="image"
+                class="form-control"
+            >
+            <div class="invalid-feedback">
+                 Please drop here a listing image.
+            </div>
+        </div>
+
+        <!-- Price -->
+        <div class="form-group">
+            <label for="price" class="form-label">Listing Price (₹ per night)</label>
+            <input
+                type="number"
+                name="price"
+                id="price"
+                value="<%= listing.price %>"
+                placeholder="Enter price"
+                min="0"
+                required
+                class="form-control"
+            >
+            <div class="invalid-feedback">
+                 Please enter a listing price.
+            </div>
+        </div>
+
+        <!-- Location -->
+        <div class="form-group">
+            <label for="location" class="form-label">Location</label>
+            <input
+                type="text"
+                name="location"
+                id="location"
+                value="<%= listing.location %>"
+                placeholder="Enter city or location"
+                required
+                class="form-control"
+            >
+            <div class="invalid-feedback">
+                 Please enter a listing location.
+            </div>
+        </div>
+
+        <!-- Country -->
+        <div class="form-group">
+            <label for="country" class="form-label">Country</label>
+            <input
+                type="text"
+                name="country"
+                id="country"
+                value="<%= listing.country %>"
+                placeholder="Enter country"
+                required
+                class="form-control"
+            >
+            <div class="invalid-feedback">
+                 Please enter a listing location country.
+            </div>
+        </div>
+
+        <button type="submit" class="update-btn">
+            Update Listing
+        </button>
+
+    </form>
+
+</div>
+    <script src="/js/script.js"></script>
+
+

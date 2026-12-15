@@ -1,0 +1,70 @@
+/* Modal container */
+.price-modal {
+    position: relative;
+    border: none;
+    border-radius: 35px;
+    background-color: #f7f7f2;
+    padding: 35px 20px 20px;
+}
+
+/* Close button */
+.price-close {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 2;
+    font-size: 17px;
+}
+
+/* Price tag icon */
+.price-icon {
+    font-size: 75px;
+    margin: 35px 0 45px;
+}
+
+/* Modal heading */
+.price-modal h2 {
+    font-size: 27px;
+    font-weight: 650;
+    line-height: 1.3;
+    color: #222;
+    margin-bottom: 32px;
+}
+
+/* Got it button */
+.got-it-btn {
+    width: 100%;
+    height: 60px;
+    background-color: #222;
+    color: white;
+    font-size: 19px;
+    font-weight: 600;
+    border-radius: 12px;
+    margin-bottom: 10px;
+}
+
+.got-it-btn:hover {
+    background-color: #000;
+    color: white;
+}
+
+/* Modal backdrop */
+.modal-backdrop.show {
+    opacity: 0.55;
+}
+
+/* Mobile responsiveness */
+@media(max-width: 576px) {
+    .price-modal {
+        border-radius: 25px;
+        padding: 25px 12px 15px;
+    }
+
+    .price-modal h2 {
+        font-size: 22px;
+    }
+
+    .price-icon {
+        margin: 30px 0;
+    }
+}

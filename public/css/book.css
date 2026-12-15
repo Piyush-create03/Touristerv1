@@ -1,0 +1,91 @@
+
+/* Booking Form Container */
+.booking-card {
+    max-width: 500px;
+    margin: 40px auto;
+    padding: 30px;
+    background-color: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 18px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
+}
+
+/* Form Heading */
+.booking-card h4 {
+    font-size: 24px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 25px;
+}
+
+/* Section Heading */
+.booking-card h6 {
+    font-size: 17px;
+    font-weight: 600;
+    color: #333;
+}
+
+/* Labels */
+.booking-card .form-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #444;
+    margin-bottom: 8px;
+}
+
+/* Input Fields */
+.booking-card .form-control {
+    padding: 12px 14px;
+    border: 1px solid #dcdcdc;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* Input Focus */
+.booking-card .form-control:focus {
+    border-color: #ff385c;
+    box-shadow: 0 0 0 3px rgba(255, 56, 92, 0.12);
+}
+
+/* Horizontal Line */
+.booking-card hr {
+    margin: 25px 0;
+    border-color: #e5e5e5;
+}
+
+/* Price */
+.booking-card h5 {
+    font-size: 21px;
+    font-weight: 700;
+    color: #222;
+}
+
+/* Confirm Booking Button */
+.booking-card button {
+    padding: 13px;
+    border: none;
+    border-radius: 10px;
+    background-color: #ff385c;
+    color: white;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.booking-card button:hover {
+    background-color: #e31c5f;
+    transform: translateY(-1px);
+}
+
+/* Mobile Responsive */
+@media (max-width: 576px) {
+    .booking-card {
+        margin: 20px 12px;
+        padding: 22px;
+    }
+
+    .booking-card h4 {
+        font-size: 21px;
+    }
+}

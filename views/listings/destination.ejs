@@ -1,0 +1,45 @@
+<%layout("/layouts/boilerplate")%>
+
+<link rel="stylesheet" href="/css/destination.css">
+
+<div class="listings-container">
+
+    <% for(listing of listings){ %>
+
+        <a href="/listings/<%= listing._id %>" class="listing-link">
+
+            <div class="listing-card">
+
+                <img src="<%= listing.image.url %>"
+                     class="listing-image"
+                     alt="Listing Image">
+
+                <div class="listing-details">
+
+                    <h3 class="listing-title">
+                        <%= listing.title %>
+                    </h3>
+
+                    <p class="listing-price" price = "<%=listing.price%>">
+                        ₹<%= listing.price.toLocaleString("en-IN")%>/night
+                    </p>
+
+                   
+
+
+                    
+
+                </div>
+
+                <div class="listing-footer">
+
+                    <span>
+                        <%= listing.location %>, <%= listing.country %>
+                    </span>
+
+                </div>
+
+            </div>
+        </a>
+    <% } %>
+</div>

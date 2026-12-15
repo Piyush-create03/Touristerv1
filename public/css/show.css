@@ -1,0 +1,240 @@
+
+/* ============================= */
+/* Main Reviews Section */
+/* ============================= */
+
+.reviews-section {
+    margin-top: 50px;
+    margin-bottom: 50px;
+    display: flex;
+    
+}
+
+.reviews-heading {
+    font-size: 26px;
+    font-weight: 650;
+    margin-bottom: 25px;
+    color: #222;
+}
+
+
+/* ============================= */
+/* Reviews Container */
+/* ============================= */
+
+.reviews-container {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+}
+
+
+/* ============================= */
+/* Individual Review Card */
+/* ============================= */
+
+.review-card {
+    width: 350px;
+    height: 260px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+
+    padding: 22px;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    background: #fff;
+
+    transition: box-shadow 0.2s ease;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.review-card:hover {
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.07);
+}
+
+
+/* ============================= */
+/* User Information */
+/* ============================= */
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.review-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.user-avatar {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+
+    border-radius: 50%;
+    background: #f0e2b4;
+    color: #333;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.review-user h5 {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+    color: #222;
+    overflow-wrap: anywhere;
+}
+
+.review-label {
+    font-size: 12px;
+    color: #888;
+}
+
+
+/* ============================= */
+/* Star Rating */
+/* ============================= */
+
+.review-rating {
+    margin-top: 15px;
+}
+
+.review-rating .starability-result {
+    margin-bottom: 0;
+}
+
+
+/* ============================= */
+/* Review Comment */
+/* ============================= */
+
+.review-comment {
+    margin-top: 12px;
+    margin-bottom: 0;
+
+    font-size: 14px;
+    line-height: 1.7;
+    color: #555;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================= */
+/* Delete Button */
+/* ============================= */
+
+.delete-review {
+    border: none;
+    background: transparent;
+    color: #888;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    transition: color 0.2s ease;
+}
+
+.delete-review:hover {
+    color: #dc3545;
+}
+
+
+/* ============================= */
+/* Scrollbar Styling */
+/* ============================= */
+
+.review-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.review-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.review-card::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 10px;
+}
+
+.review-card::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+
+/* ============================= */
+/* Responsive Design */
+/* ============================= */
+
+@media (max-width: 768px) {
+
+    .reviews-container {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .review-card {
+        width: 100%;
+        max-width: 100%;
+        height: 260px;
+    }
+
+    .reviews-heading {
+        font-size: 22px;
+    }
+
+}
+
+/* .book-btn{
+    width: 250px;
+    height: 50px;
+    background-color :#fe424d;
+    color : white;
+    border-radius: 10px;
+
+
+
+} */
+
+.book-btn {
+    display: inline-block;
+    padding: 12px 22px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: 0.3s ease;
+    width: 270px;
+}
+
+/* Edit button */
+.book-btn {
+    background-color: #fe424d;
+    color: white;
+}
+
+.book-btn:hover {
+    background-color: #e3323d;
+    color: white;
+}
